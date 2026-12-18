@@ -1,0 +1,2071 @@
+{
+ "benchmark": "eth_cropplots_v2",
+ "created": "2026-12-18T14:50:09+00:00",
+ "features": "GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL",
+ "classes": [
+  "wheat",
+  "teff",
+  "sorghum",
+  "maize",
+  "other_crop"
+ ],
+ "primary_head": "logreg",
+ "data": {
+  "plots_with_features": 45964,
+  "blocks": 1100,
+  "class_counts": {
+   "wheat": 26184,
+   "teff": 14663,
+   "sorghum": 2926,
+   "maize": 1754,
+   "other_crop": 437
+  },
+  "by_aoi": {
+   "outside": 43930,
+   "west_arsi": 1187,
+   "west_gojam": 847
+  },
+  "transfer_train_plots": 43823,
+  "transfer_held_blocks": 59,
+  "by_kind": {
+   "labels": 28267,
+   "workbench": 17697
+  },
+  "class_counts_by_kind": {
+   "labels": {
+    "wheat": 17468,
+    "teff": 8599,
+    "sorghum": 956,
+    "maize": 874,
+    "other_crop": 370
+   },
+   "workbench": {
+    "wheat": 8716,
+    "teff": 6064,
+    "sorghum": 1970,
+    "maize": 880,
+    "other_crop": 67
+   }
+  },
+  "class_counts_by_aoi": {
+   "outside": {
+    "wheat": 24370,
+    "teff": 14635,
+    "sorghum": 2926,
+    "maize": 1635,
+    "other_crop": 364
+   },
+   "west_arsi": {
+    "wheat": 1107,
+    "other_crop": 59,
+    "teff": 12,
+    "maize": 9
+   },
+   "west_gojam": {
+    "wheat": 707,
+    "maize": 110,
+    "teff": 16,
+    "other_crop": 14
+   }
+  },
+  "label_source_by_aoi": {
+   "west_arsi": {
+    "CropCut_Wheat": 664,
+    "2020_eth_ethct2020_point_110": 438,
+    "EiA-2024": 43,
+    "Gizachew_2022": 18,
+    "DST-Wheat_1990-2024": 16,
+    "2021_glo_ewocval_poly_111": 4,
+    "EiA-2025": 2,
+    "DST-Maize_1992-2024": 2
+   },
+   "west_gojam": {
+    "workbench": 522,
+    "CropCut_Wheat": 129,
+    "2020_eth_ethct2020_point_110": 102,
+    "2021_eth_ethct2020_point_110": 43,
+    "DST-Maize_1992-2024": 32,
+    "DST-Wheat_1990-2024": 13,
+    "Gizachew_2022": 6
+   }
+  },
+  "feature_mode": {
+   "label_points": 28267,
+   "polygon": 17697
+  },
+  "build": {
+   "source_rows": 32316,
+   "unique_points": 27456,
+   "points_conflicting_copies": 812,
+   "mixed_cover_dropped": 219,
+   "too_small_dropped": 537,
+   "crop_plots": 26341,
+   "labels_candidate": 48865,
+   "labels_not_duplicate": 44904,
+   "labels_clean_crop": 36966,
+   "labels_same_field_as_workbench": 8066,
+   "labels_added": 28876,
+   "benchmark_crop_rows": 55217,
+   "crop_plots_with_embedding_year": 45964
+  }
+ },
+ "metrics": {
+  "spatial": {
+   "logreg": {
+    "n": 45964,
+    "blocks": 1100,
+    "macro_f1": 0.5665,
+    "macro_f1_seed_sd": 0.0042,
+    "ci95": [
+     0.5275,
+     0.6031
+    ],
+    "accuracy": 0.7641,
+    "weighted_f1": 0.7575,
+    "kappa": 0.5728,
+    "ece": 0.0089,
+    "fold_sd": 0.0363,
+    "classes_scored": [
+     "wheat",
+     "teff",
+     "sorghum",
+     "maize",
+     "other_crop"
+    ],
+    "per_class": {
+     "wheat": {
+      "precision": 0.8294,
+      "recall": 0.8837,
+      "f1": 0.8557,
+      "support": 26184
+     },
+     "teff": {
+      "precision": 0.6694,
+      "recall": 0.6315,
+      "f1": 0.6499,
+      "support": 14663
+     },
+     "sorghum": {
+      "precision": 0.6472,
+      "recall": 0.6183,
+      "f1": 0.6324,
+      "support": 2926
+     },
+     "maize": {
+      "precision": 0.6307,
+      "recall": 0.4772,
+      "f1": 0.5433,
+      "support": 1754
+     },
+     "other_crop": {
+      "precision": 0.3874,
+      "recall": 0.0984,
+      "f1": 0.1569,
+      "support": 437
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "wheat",
+      "teff",
+      "sorghum",
+      "maize",
+      "other_crop"
+     ],
+     "rows_true_cols_pred": [
+      [
+       23139,
+       2841,
+       32,
+       118,
+       54
+      ],
+      [
+       4161,
+       9260,
+       934,
+       296,
+       12
+      ],
+      [
+       57,
+       1008,
+       1809,
+       52,
+       0
+      ],
+      [
+       270,
+       635,
+       10,
+       837,
+       2
+      ],
+      [
+       270,
+       90,
+       10,
+       24,
+       43
+      ]
+     ]
+    },
+    "per_seed": [
+     {
+      "seed": 0,
+      "macro_f1": 0.5677,
+      "ci_lo": 0.5298,
+      "ci_hi": 0.6036,
+      "fold_sd": 0.0228,
+      "accuracy": 0.7634,
+      "weighted_f1": 0.7573,
+      "kappa": 0.5723,
+      "ece": 0.0132
+     },
+     {
+      "seed": 1,
+      "macro_f1": 0.57,
+      "ci_lo": 0.5338,
+      "ci_hi": 0.6039,
+      "fold_sd": 0.0403,
+      "accuracy": 0.7679,
+      "weighted_f1": 0.7615,
+      "kappa": 0.5796,
+      "ece": 0.0069
+     },
+     {
+      "seed": 2,
+      "macro_f1": 0.5619,
+      "ci_lo": 0.5189,
+      "ci_hi": 0.6019,
+      "fold_sd": 0.0456,
+      "accuracy": 0.761,
+      "weighted_f1": 0.7538,
+      "kappa": 0.5665,
+      "ece": 0.0065
+     }
+    ]
+   },
+   "mlp": {
+    "n": 45964,
+    "blocks": 1100,
+    "macro_f1": 0.6343,
+    "macro_f1_seed_sd": 0.0124,
+    "ci95": [
+     0.5871,
+     0.6794
+    ],
+    "accuracy": 0.7935,
+    "weighted_f1": 0.7913,
+    "kappa": 0.6327,
+    "ece": 0.0081,
+    "fold_sd": 0.0626,
+    "classes_scored": [
+     "wheat",
+     "teff",
+     "sorghum",
+     "maize",
+     "other_crop"
+    ],
+    "per_class": {
+     "wheat": {
+      "precision": 0.8618,
+      "recall": 0.8597,
+      "f1": 0.8607,
+      "support": 26184
+     },
+     "teff": {
+      "precision": 0.7113,
+      "recall": 0.6801,
+      "f1": 0.6954,
+      "support": 14663
+     },
+     "sorghum": {
+      "precision": 0.637,
+      "recall": 0.7276,
+      "f1": 0.6793,
+      "support": 2926
+     },
+     "maize": {
+      "precision": 0.5977,
+      "recall": 0.6454,
+      "f1": 0.6206,
+      "support": 1754
+     },
+     "other_crop": {
+      "precision": 0.2816,
+      "recall": 0.3776,
+      "f1": 0.3226,
+      "support": 437
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "wheat",
+      "teff",
+      "sorghum",
+      "maize",
+      "other_crop"
+     ],
+     "rows_true_cols_pred": [
+      [
+       22511,
+       2917,
+       50,
+       356,
+       350
+      ],
+      [
+       3197,
+       9973,
+       1113,
+       333,
+       47
+      ],
+      [
+       69,
+       665,
+       2129,
+       59,
+       4
+      ],
+      [
+       161,
+       408,
+       33,
+       1132,
+       20
+      ],
+      [
+       184,
+       57,
+       17,
+       14,
+       165
+      ]
+     ]
+    },
+    "per_seed": [
+     {
+      "seed": 0,
+      "macro_f1": 0.6357,
+      "ci_lo": 0.5911,
+      "ci_hi": 0.6783,
+      "fold_sd": 0.0331,
+      "accuracy": 0.7813,
+      "weighted_f1": 0.7822,
+      "kappa": 0.618,
+      "ece": 0.0088
+     },
+     {
+      "seed": 1,
+      "macro_f1": 0.646,
+      "ci_lo": 0.5993,
+      "ci_hi": 0.6887,
+      "fold_sd": 0.0781,
+      "accuracy": 0.8063,
+      "weighted_f1": 0.8022,
+      "kappa": 0.6515,
+      "ece": 0.0087
+     },
+     {
+      "seed": 2,
+      "macro_f1": 0.6213,
+      "ci_lo": 0.5709,
+      "ci_hi": 0.6711,
+      "fold_sd": 0.0765,
+      "accuracy": 0.7929,
+      "weighted_f1": 0.7895,
+      "kappa": 0.6285,
+      "ece": 0.0068
+     }
+    ]
+   }
+  },
+  "spatial_labels": {
+   "logreg": {
+    "n": 28267,
+    "blocks": 953,
+    "macro_f1": 0.5583,
+    "macro_f1_seed_sd": 0.0034,
+    "ci95": [
+     0.5076,
+     0.6049
+    ],
+    "accuracy": 0.7768,
+    "weighted_f1": 0.77,
+    "kappa": 0.5585,
+    "ece": 0.0121,
+    "fold_sd": 0.0324,
+    "classes_scored": [
+     "wheat",
+     "teff",
+     "sorghum",
+     "maize",
+     "other_crop"
+    ],
+    "per_class": {
+     "wheat": {
+      "precision": 0.8361,
+      "recall": 0.8838,
+      "f1": 0.8593,
+      "support": 17468
+     },
+     "teff": {
+      "precision": 0.6713,
+      "recall": 0.6367,
+      "f1": 0.6535,
+      "support": 8599
+     },
+     "sorghum": {
+      "precision": 0.6496,
+      "recall": 0.545,
+      "f1": 0.5927,
+      "support": 956
+     },
+     "maize": {
+      "precision": 0.5409,
+      "recall": 0.4611,
+      "f1": 0.4978,
+      "support": 874
+     },
+     "other_crop": {
+      "precision": 0.4242,
+      "recall": 0.1135,
+      "f1": 0.1791,
+      "support": 370
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "wheat",
+      "teff",
+      "sorghum",
+      "maize",
+      "other_crop"
+     ],
+     "rows_true_cols_pred": [
+      [
+       15439,
+       1904,
+       19,
+       56,
+       50
+      ],
+      [
+       2631,
+       5475,
+       251,
+       236,
+       6
+      ],
+      [
+       33,
+       373,
+       521,
+       29,
+       0
+      ],
+      [
+       117,
+       347,
+       6,
+       403,
+       1
+      ],
+      [
+       245,
+       57,
+       5,
+       21,
+       42
+      ]
+     ]
+    },
+    "per_seed": [
+     {
+      "seed": 0,
+      "macro_f1": 0.5565,
+      "ci_lo": 0.5073,
+      "ci_hi": 0.6025,
+      "fold_sd": 0.0186,
+      "accuracy": 0.774,
+      "weighted_f1": 0.7676,
+      "kappa": 0.5541,
+      "ece": 0.0192
+     },
+     {
+      "seed": 1,
+      "macro_f1": 0.5622,
+      "ci_lo": 0.5116,
+      "ci_hi": 0.6063,
+      "fold_sd": 0.0375,
+      "accuracy": 0.7806,
+      "weighted_f1": 0.7739,
+      "kappa": 0.566,
+      "ece": 0.0087
+     },
+     {
+      "seed": 2,
+      "macro_f1": 0.5563,
+      "ci_lo": 0.5038,
+      "ci_hi": 0.6059,
+      "fold_sd": 0.0409,
+      "accuracy": 0.7758,
+      "weighted_f1": 0.7685,
+      "kappa": 0.5554,
+      "ece": 0.0082
+     }
+    ]
+   },
+   "mlp": {
+    "n": 28267,
+    "blocks": 953,
+    "macro_f1": 0.6378,
+    "macro_f1_seed_sd": 0.0084,
+    "ci95": [
+     0.5797,
+     0.6913
+    ],
+    "accuracy": 0.8021,
+    "weighted_f1": 0.7999,
+    "kappa": 0.6172,
+    "ece": 0.01,
+    "fold_sd": 0.0689,
+    "classes_scored": [
+     "wheat",
+     "teff",
+     "sorghum",
+     "maize",
+     "other_crop"
+    ],
+    "per_class": {
+     "wheat": {
+      "precision": 0.8582,
+      "recall": 0.8597,
+      "f1": 0.8589,
+      "support": 17468
+     },
+     "teff": {
+      "precision": 0.7038,
+      "recall": 0.6791,
+      "f1": 0.6912,
+      "support": 8599
+     },
+     "sorghum": {
+      "precision": 0.6459,
+      "recall": 0.727,
+      "f1": 0.6841,
+      "support": 956
+     },
+     "maize": {
+      "precision": 0.5847,
+      "recall": 0.6121,
+      "f1": 0.5981,
+      "support": 874
+     },
+     "other_crop": {
+      "precision": 0.3319,
+      "recall": 0.4297,
+      "f1": 0.3746,
+      "support": 370
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "wheat",
+      "teff",
+      "sorghum",
+      "maize",
+      "other_crop"
+     ],
+     "rows_true_cols_pred": [
+      [
+       15017,
+       1992,
+       32,
+       152,
+       275
+      ],
+      [
+       2223,
+       5840,
+       322,
+       188,
+       26
+      ],
+      [
+       20,
+       209,
+       695,
+       29,
+       3
+      ],
+      [
+       82,
+       220,
+       21,
+       535,
+       16
+      ],
+      [
+       157,
+       37,
+       6,
+       11,
+       159
+      ]
+     ]
+    },
+    "per_seed": [
+     {
+      "seed": 0,
+      "macro_f1": 0.6414,
+      "ci_lo": 0.5898,
+      "ci_hi": 0.6895,
+      "fold_sd": 0.0355,
+      "accuracy": 0.787,
+      "weighted_f1": 0.7876,
+      "kappa": 0.5948,
+      "ece": 0.012
+     },
+     {
+      "seed": 1,
+      "macro_f1": 0.6438,
+      "ci_lo": 0.5855,
+      "ci_hi": 0.6964,
+      "fold_sd": 0.0829,
+      "accuracy": 0.815,
+      "weighted_f1": 0.811,
+      "kappa": 0.6375,
+      "ece": 0.0069
+     },
+     {
+      "seed": 2,
+      "macro_f1": 0.6282,
+      "ci_lo": 0.5638,
+      "ci_hi": 0.6881,
+      "fold_sd": 0.0883,
+      "accuracy": 0.8042,
+      "weighted_f1": 0.8012,
+      "kappa": 0.6192,
+      "ece": 0.011
+     }
+    ]
+   }
+  },
+  "spatial_west_arsi": {
+   "logreg": {
+    "n": 1187,
+    "blocks": 41,
+    "macro_f1": 0.3222,
+    "macro_f1_seed_sd": 0.0087,
+    "ci95": [
+     0.2412,
+     0.3414
+    ],
+    "accuracy": 0.8837,
+    "weighted_f1": 0.8928,
+    "kappa": 0.1849,
+    "ece": 0.0592,
+    "fold_sd": 0.0829,
+    "classes_scored": [
+     "wheat",
+     "teff",
+     "maize",
+     "other_crop"
+    ],
+    "per_class": {
+     "wheat": {
+      "precision": 0.9427,
+      "recall": 0.9214,
+      "f1": 0.9319,
+      "support": 1107
+     },
+     "teff": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 12
+     },
+     "sorghum": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0
+     },
+     "maize": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 9
+     },
+     "other_crop": {
+      "precision": 0.381,
+      "recall": 0.2712,
+      "f1": 0.3168,
+      "support": 59
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "wheat",
+      "teff",
+      "sorghum",
+      "maize",
+      "other_crop"
+     ],
+     "rows_true_cols_pred": [
+      [
+       1020,
+       55,
+       0,
+       6,
+       26
+      ],
+      [
+       12,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       7,
+       2,
+       0,
+       0,
+       0
+      ],
+      [
+       43,
+       0,
+       0,
+       0,
+       16
+      ]
+     ]
+    },
+    "per_seed": [
+     {
+      "seed": 0,
+      "macro_f1": 0.3122,
+      "ci_lo": 0.2405,
+      "ci_hi": 0.3418,
+      "fold_sd": 0.0987,
+      "accuracy": 0.8728,
+      "weighted_f1": 0.8849,
+      "kappa": 0.1382,
+      "ece": 0.0597
+     },
+     {
+      "seed": 1,
+      "macro_f1": 0.3264,
+      "ci_lo": 0.2417,
+      "ci_hi": 0.3428,
+      "fold_sd": 0.0746,
+      "accuracy": 0.893,
+      "weighted_f1": 0.8982,
+      "kappa": 0.2031,
+      "ece": 0.0531
+     },
+     {
+      "seed": 2,
+      "macro_f1": 0.328,
+      "ci_lo": 0.2414,
+      "ci_hi": 0.3395,
+      "fold_sd": 0.0755,
+      "accuracy": 0.8854,
+      "weighted_f1": 0.8953,
+      "kappa": 0.2133,
+      "ece": 0.0647
+     }
+    ]
+   },
+   "mlp": {
+    "n": 1187,
+    "blocks": 41,
+    "macro_f1": 0.3412,
+    "macro_f1_seed_sd": 0.015,
+    "ci95": [
+     0.2451,
+     0.3806
+    ],
+    "accuracy": 0.859,
+    "weighted_f1": 0.8775,
+    "kappa": 0.1651,
+    "ece": 0.0464,
+    "fold_sd": 0.0648,
+    "classes_scored": [
+     "wheat",
+     "teff",
+     "maize",
+     "other_crop"
+    ],
+    "per_class": {
+     "wheat": {
+      "precision": 0.9569,
+      "recall": 0.8826,
+      "f1": 0.9182,
+      "support": 1107
+     },
+     "teff": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 12
+     },
+     "sorghum": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0
+     },
+     "maize": {
+      "precision": 0.0625,
+      "recall": 0.1111,
+      "f1": 0.08,
+      "support": 9
+     },
+     "other_crop": {
+      "precision": 0.2991,
+      "recall": 0.5424,
+      "f1": 0.3855,
+      "support": 59
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "wheat",
+      "teff",
+      "sorghum",
+      "maize",
+      "other_crop"
+     ],
+     "rows_true_cols_pred": [
+      [
+       977,
+       43,
+       0,
+       14,
+       73
+      ],
+      [
+       12,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       6,
+       0,
+       0,
+       1,
+       2
+      ],
+      [
+       26,
+       0,
+       0,
+       1,
+       32
+      ]
+     ]
+    },
+    "per_seed": [
+     {
+      "seed": 0,
+      "macro_f1": 0.3459,
+      "ci_lo": 0.2627,
+      "ci_hi": 0.4089,
+      "fold_sd": 0.0683,
+      "accuracy": 0.8509,
+      "weighted_f1": 0.8761,
+      "kappa": 0.2269,
+      "ece": 0.0535
+     },
+     {
+      "seed": 1,
+      "macro_f1": 0.3244,
+      "ci_lo": 0.236,
+      "ci_hi": 0.3411,
+      "fold_sd": 0.0584,
+      "accuracy": 0.8374,
+      "weighted_f1": 0.862,
+      "kappa": 0.091,
+      "ece": 0.0225
+     },
+     {
+      "seed": 2,
+      "macro_f1": 0.3532,
+      "ci_lo": 0.2366,
+      "ci_hi": 0.3919,
+      "fold_sd": 0.0676,
+      "accuracy": 0.8888,
+      "weighted_f1": 0.8943,
+      "kappa": 0.1776,
+      "ece": 0.0632
+     }
+    ]
+   }
+  },
+  "spatial_west_gojam": {
+   "logreg": {
+    "n": 847,
+    "blocks": 18,
+    "macro_f1": 0.4492,
+    "macro_f1_seed_sd": 0.0064,
+    "ci95": [
+     0.337,
+     0.5519
+    ],
+    "accuracy": 0.8005,
+    "weighted_f1": 0.8416,
+    "kappa": 0.4655,
+    "ece": 0.1399,
+    "fold_sd": 0.1085,
+    "classes_scored": [
+     "wheat",
+     "teff",
+     "maize",
+     "other_crop"
+    ],
+    "per_class": {
+     "wheat": {
+      "precision": 0.9543,
+      "recall": 0.8274,
+      "f1": 0.8864,
+      "support": 707
+     },
+     "teff": {
+      "precision": 0.1061,
+      "recall": 0.875,
+      "f1": 0.1892,
+      "support": 16
+     },
+     "sorghum": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0
+     },
+     "maize": {
+      "precision": 0.76,
+      "recall": 0.6909,
+      "f1": 0.7238,
+      "support": 110
+     },
+     "other_crop": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 14
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "wheat",
+      "teff",
+      "sorghum",
+      "maize",
+      "other_crop"
+     ],
+     "rows_true_cols_pred": [
+      [
+       585,
+       96,
+       0,
+       24,
+       2
+      ],
+      [
+       2,
+       14,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       19,
+       15,
+       0,
+       76,
+       0
+      ],
+      [
+       7,
+       7,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "per_seed": [
+     {
+      "seed": 0,
+      "macro_f1": 0.4498,
+      "ci_lo": 0.3292,
+      "ci_hi": 0.5527,
+      "fold_sd": 0.1082,
+      "accuracy": 0.7969,
+      "weighted_f1": 0.8374,
+      "kappa": 0.4622,
+      "ece": 0.1435
+     },
+     {
+      "seed": 1,
+      "macro_f1": 0.4425,
+      "ci_lo": 0.338,
+      "ci_hi": 0.5341,
+      "fold_sd": 0.1045,
+      "accuracy": 0.7981,
+      "weighted_f1": 0.8405,
+      "kappa": 0.4599,
+      "ece": 0.1403
+     },
+     {
+      "seed": 2,
+      "macro_f1": 0.4552,
+      "ci_lo": 0.3436,
+      "ci_hi": 0.5691,
+      "fold_sd": 0.1126,
+      "accuracy": 0.8064,
+      "weighted_f1": 0.847,
+      "kappa": 0.4743,
+      "ece": 0.1359
+     }
+    ]
+   },
+   "mlp": {
+    "n": 847,
+    "blocks": 18,
+    "macro_f1": 0.4824,
+    "macro_f1_seed_sd": 0.0434,
+    "ci95": [
+     0.3446,
+     0.611
+    ],
+    "accuracy": 0.8438,
+    "weighted_f1": 0.8559,
+    "kappa": 0.5224,
+    "ece": 0.1047,
+    "fold_sd": 0.164,
+    "classes_scored": [
+     "wheat",
+     "teff",
+     "maize",
+     "other_crop"
+    ],
+    "per_class": {
+     "wheat": {
+      "precision": 0.9444,
+      "recall": 0.8402,
+      "f1": 0.8892,
+      "support": 707
+     },
+     "teff": {
+      "precision": 0.1667,
+      "recall": 0.4375,
+      "f1": 0.2414,
+      "support": 16
+     },
+     "sorghum": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0
+     },
+     "maize": {
+      "precision": 0.5188,
+      "recall": 0.7545,
+      "f1": 0.6148,
+      "support": 110
+     },
+     "other_crop": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 14
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "wheat",
+      "teff",
+      "sorghum",
+      "maize",
+      "other_crop"
+     ],
+     "rows_true_cols_pred": [
+      [
+       594,
+       28,
+       0,
+       71,
+       14
+      ],
+      [
+       5,
+       7,
+       0,
+       4,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       20,
+       5,
+       0,
+       83,
+       2
+      ],
+      [
+       10,
+       2,
+       0,
+       2,
+       0
+      ]
+     ]
+    },
+    "per_seed": [
+     {
+      "seed": 0,
+      "macro_f1": 0.4364,
+      "ci_lo": 0.318,
+      "ci_hi": 0.5601,
+      "fold_sd": 0.0934,
+      "accuracy": 0.8076,
+      "weighted_f1": 0.8266,
+      "kappa": 0.4569,
+      "ece": 0.0715
+     },
+     {
+      "seed": 1,
+      "macro_f1": 0.4883,
+      "ci_lo": 0.3654,
+      "ci_hi": 0.6273,
+      "fold_sd": 0.2037,
+      "accuracy": 0.8607,
+      "weighted_f1": 0.8712,
+      "kappa": 0.5624,
+      "ece": 0.1134
+     },
+     {
+      "seed": 2,
+      "macro_f1": 0.5226,
+      "ci_lo": 0.3504,
+      "ci_hi": 0.6457,
+      "fold_sd": 0.1949,
+      "accuracy": 0.863,
+      "weighted_f1": 0.8698,
+      "kappa": 0.5478,
+      "ece": 0.1293
+     }
+    ]
+   }
+  },
+  "spatial_workbench": {
+   "logreg": {
+    "n": 17697,
+    "blocks": 594,
+    "macro_f1": 0.5482,
+    "macro_f1_seed_sd": 0.0088,
+    "ci95": [
+     0.5121,
+     0.5823
+    ],
+    "accuracy": 0.7438,
+    "weighted_f1": 0.7377,
+    "kappa": 0.5818,
+    "ece": 0.0134,
+    "fold_sd": 0.0511,
+    "classes_scored": [
+     "wheat",
+     "teff",
+     "sorghum",
+     "maize",
+     "other_crop"
+    ],
+    "per_class": {
+     "wheat": {
+      "precision": 0.8164,
+      "recall": 0.8834,
+      "f1": 0.8486,
+      "support": 8716
+     },
+     "teff": {
+      "precision": 0.6666,
+      "recall": 0.6242,
+      "f1": 0.6447,
+      "support": 6064
+     },
+     "sorghum": {
+      "precision": 0.6463,
+      "recall": 0.6538,
+      "f1": 0.65,
+      "support": 1970
+     },
+     "maize": {
+      "precision": 0.7457,
+      "recall": 0.4932,
+      "f1": 0.5937,
+      "support": 880
+     },
+     "other_crop": {
+      "precision": 0.0833,
+      "recall": 0.0149,
+      "f1": 0.0253,
+      "support": 67
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "wheat",
+      "teff",
+      "sorghum",
+      "maize",
+      "other_crop"
+     ],
+     "rows_true_cols_pred": [
+      [
+       7700,
+       937,
+       13,
+       62,
+       4
+      ],
+      [
+       1530,
+       3785,
+       683,
+       60,
+       6
+      ],
+      [
+       24,
+       635,
+       1288,
+       23,
+       0
+      ],
+      [
+       153,
+       288,
+       4,
+       434,
+       1
+      ],
+      [
+       25,
+       33,
+       5,
+       3,
+       1
+      ]
+     ]
+    },
+    "per_seed": [
+     {
+      "seed": 0,
+      "macro_f1": 0.5525,
+      "ci_lo": 0.5162,
+      "ci_hi": 0.5858,
+      "fold_sd": 0.0296,
+      "accuracy": 0.7463,
+      "weighted_f1": 0.7408,
+      "kappa": 0.5865,
+      "ece": 0.0144
+     },
+     {
+      "seed": 1,
+      "macro_f1": 0.5541,
+      "ci_lo": 0.5249,
+      "ci_hi": 0.581,
+      "fold_sd": 0.0524,
+      "accuracy": 0.7477,
+      "weighted_f1": 0.7418,
+      "kappa": 0.5879,
+      "ece": 0.0103
+     },
+     {
+      "seed": 2,
+      "macro_f1": 0.5381,
+      "ci_lo": 0.4953,
+      "ci_hi": 0.5803,
+      "fold_sd": 0.0713,
+      "accuracy": 0.7374,
+      "weighted_f1": 0.7305,
+      "kappa": 0.5711,
+      "ece": 0.0154
+     }
+    ]
+   },
+   "mlp": {
+    "n": 17697,
+    "blocks": 594,
+    "macro_f1": 0.5956,
+    "macro_f1_seed_sd": 0.0223,
+    "ci95": [
+     0.556,
+     0.632
+    ],
+    "accuracy": 0.7798,
+    "weighted_f1": 0.7776,
+    "kappa": 0.6449,
+    "ece": 0.0135,
+    "fold_sd": 0.0526,
+    "classes_scored": [
+     "wheat",
+     "teff",
+     "sorghum",
+     "maize",
+     "other_crop"
+    ],
+    "per_class": {
+     "wheat": {
+      "precision": 0.8691,
+      "recall": 0.8598,
+      "f1": 0.8644,
+      "support": 8716
+     },
+     "teff": {
+      "precision": 0.7223,
+      "recall": 0.6816,
+      "f1": 0.7013,
+      "support": 6064
+     },
+     "sorghum": {
+      "precision": 0.6328,
+      "recall": 0.7279,
+      "f1": 0.6771,
+      "support": 1970
+     },
+     "maize": {
+      "precision": 0.6098,
+      "recall": 0.6784,
+      "f1": 0.6423,
+      "support": 880
+     },
+     "other_crop": {
+      "precision": 0.0561,
+      "recall": 0.0896,
+      "f1": 0.069,
+      "support": 67
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "wheat",
+      "teff",
+      "sorghum",
+      "maize",
+      "other_crop"
+     ],
+     "rows_true_cols_pred": [
+      [
+       7494,
+       925,
+       18,
+       204,
+       75
+      ],
+      [
+       974,
+       4133,
+       791,
+       145,
+       21
+      ],
+      [
+       49,
+       456,
+       1434,
+       30,
+       1
+      ],
+      [
+       79,
+       188,
+       12,
+       597,
+       4
+      ],
+      [
+       27,
+       20,
+       11,
+       3,
+       6
+      ]
+     ]
+    },
+    "per_seed": [
+     {
+      "seed": 0,
+      "macro_f1": 0.5908,
+      "ci_lo": 0.5495,
+      "ci_hi": 0.6264,
+      "fold_sd": 0.0203,
+      "accuracy": 0.7721,
+      "weighted_f1": 0.7736,
+      "kappa": 0.6395,
+      "ece": 0.0115
+     },
+     {
+      "seed": 1,
+      "macro_f1": 0.6198,
+      "ci_lo": 0.5854,
+      "ci_hi": 0.6497,
+      "fold_sd": 0.0728,
+      "accuracy": 0.7925,
+      "weighted_f1": 0.7883,
+      "kappa": 0.6621,
+      "ece": 0.014
+     },
+     {
+      "seed": 2,
+      "macro_f1": 0.5761,
+      "ci_lo": 0.5329,
+      "ci_hi": 0.62,
+      "fold_sd": 0.0647,
+      "accuracy": 0.7749,
+      "weighted_f1": 0.7707,
+      "kappa": 0.6331,
+      "ece": 0.015
+     }
+    ]
+   }
+  },
+  "transfer_west_arsi": {
+   "logreg": {
+    "n": 1187,
+    "blocks": 41,
+    "macro_f1": 0.3059,
+    "macro_f1_seed_sd": 0.0055,
+    "ci95": [
+     0.2386,
+     0.338
+    ],
+    "accuracy": 0.8666,
+    "weighted_f1": 0.8809,
+    "kappa": 0.1301,
+    "ece": 0.0836,
+    "fold_sd": null,
+    "classes_scored": [
+     "wheat",
+     "teff",
+     "maize",
+     "other_crop"
+    ],
+    "per_class": {
+     "wheat": {
+      "precision": 0.9432,
+      "recall": 0.9142,
+      "f1": 0.9284,
+      "support": 1107
+     },
+     "teff": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 12
+     },
+     "sorghum": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0
+     },
+     "maize": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 9
+     },
+     "other_crop": {
+      "precision": 0.3333,
+      "recall": 0.2373,
+      "f1": 0.2772,
+      "support": 59
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "wheat",
+      "teff",
+      "sorghum",
+      "maize",
+      "other_crop"
+     ],
+     "rows_true_cols_pred": [
+      [
+       1012,
+       64,
+       0,
+       5,
+       26
+      ],
+      [
+       11,
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       5,
+       3,
+       0,
+       0,
+       1
+      ],
+      [
+       45,
+       0,
+       0,
+       0,
+       14
+      ]
+     ]
+    },
+    "per_seed": [
+     {
+      "seed": 0,
+      "macro_f1": 0.3014,
+      "ci_lo": 0.2397,
+      "ci_hi": 0.3297,
+      "fold_sd": null,
+      "accuracy": 0.8644,
+      "weighted_f1": 0.8796,
+      "kappa": 0.1227,
+      "ece": 0.0618
+     },
+     {
+      "seed": 1,
+      "macro_f1": 0.3044,
+      "ci_lo": 0.2382,
+      "ci_hi": 0.3292,
+      "fold_sd": null,
+      "accuracy": 0.8703,
+      "weighted_f1": 0.8832,
+      "kappa": 0.1384,
+      "ece": 0.0463
+     },
+     {
+      "seed": 2,
+      "macro_f1": 0.312,
+      "ci_lo": 0.238,
+      "ci_hi": 0.3549,
+      "fold_sd": null,
+      "accuracy": 0.8652,
+      "weighted_f1": 0.8799,
+      "kappa": 0.1292,
+      "ece": 0.1428
+     }
+    ]
+   },
+   "mlp": {
+    "n": 1187,
+    "blocks": 41,
+    "macro_f1": 0.3274,
+    "macro_f1_seed_sd": 0.0199,
+    "ci95": [
+     0.2281,
+     0.3811
+    ],
+    "accuracy": 0.8138,
+    "weighted_f1": 0.851,
+    "kappa": 0.0966,
+    "ece": 0.0496,
+    "fold_sd": null,
+    "classes_scored": [
+     "wheat",
+     "teff",
+     "maize",
+     "other_crop"
+    ],
+    "per_class": {
+     "wheat": {
+      "precision": 0.9492,
+      "recall": 0.8609,
+      "f1": 0.9029,
+      "support": 1107
+     },
+     "teff": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 12
+     },
+     "sorghum": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0
+     },
+     "maize": {
+      "precision": 0.0682,
+      "recall": 0.3333,
+      "f1": 0.1132,
+      "support": 9
+     },
+     "other_crop": {
+      "precision": 0.1857,
+      "recall": 0.2203,
+      "f1": 0.2016,
+      "support": 59
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "wheat",
+      "teff",
+      "sorghum",
+      "maize",
+      "other_crop"
+     ],
+     "rows_true_cols_pred": [
+      [
+       953,
+       67,
+       0,
+       31,
+       56
+      ],
+      [
+       12,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       4,
+       1,
+       0,
+       3,
+       1
+      ],
+      [
+       35,
+       1,
+       0,
+       10,
+       13
+      ]
+     ]
+    },
+    "per_seed": [
+     {
+      "seed": 0,
+      "macro_f1": 0.3044,
+      "ci_lo": 0.2269,
+      "ci_hi": 0.3407,
+      "fold_sd": null,
+      "accuracy": 0.8163,
+      "weighted_f1": 0.8529,
+      "kappa": 0.1144,
+      "ece": 0.0395
+     },
+     {
+      "seed": 1,
+      "macro_f1": 0.3388,
+      "ci_lo": 0.2266,
+      "ci_hi": 0.384,
+      "fold_sd": null,
+      "accuracy": 0.7843,
+      "weighted_f1": 0.8332,
+      "kappa": 0.0534,
+      "ece": 0.0368
+     },
+     {
+      "seed": 2,
+      "macro_f1": 0.3392,
+      "ci_lo": 0.2308,
+      "ci_hi": 0.4186,
+      "fold_sd": null,
+      "accuracy": 0.8408,
+      "weighted_f1": 0.8668,
+      "kappa": 0.1222,
+      "ece": 0.0725
+     }
+    ]
+   }
+  },
+  "transfer_west_gojam": {
+   "logreg": {
+    "n": 847,
+    "blocks": 18,
+    "macro_f1": 0.3243,
+    "macro_f1_seed_sd": 0.0117,
+    "ci95": [
+     0.2115,
+     0.4251
+    ],
+    "accuracy": 0.4522,
+    "weighted_f1": 0.5721,
+    "kappa": 0.1915,
+    "ece": 0.0964,
+    "fold_sd": null,
+    "classes_scored": [
+     "wheat",
+     "teff",
+     "maize",
+     "other_crop"
+    ],
+    "per_class": {
+     "wheat": {
+      "precision": 0.9819,
+      "recall": 0.3833,
+      "f1": 0.5514,
+      "support": 707
+     },
+     "teff": {
+      "precision": 0.0332,
+      "recall": 0.9375,
+      "f1": 0.0641,
+      "support": 16
+     },
+     "sorghum": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0
+     },
+     "maize": {
+      "precision": 0.7048,
+      "recall": 0.6727,
+      "f1": 0.6884,
+      "support": 110
+     },
+     "other_crop": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 14
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "wheat",
+      "teff",
+      "sorghum",
+      "maize",
+      "other_crop"
+     ],
+     "rows_true_cols_pred": [
+      [
+       271,
+       392,
+       0,
+       31,
+       13
+      ],
+      [
+       0,
+       15,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       4,
+       32,
+       0,
+       74,
+       0
+      ],
+      [
+       1,
+       13,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "per_seed": [
+     {
+      "seed": 0,
+      "macro_f1": 0.326,
+      "ci_lo": 0.2114,
+      "ci_hi": 0.4181,
+      "fold_sd": null,
+      "accuracy": 0.425,
+      "weighted_f1": 0.5508,
+      "kappa": 0.1804,
+      "ece": 0.1287
+     },
+     {
+      "seed": 1,
+      "macro_f1": 0.3351,
+      "ci_lo": 0.2302,
+      "ci_hi": 0.4342,
+      "fold_sd": null,
+      "accuracy": 0.4522,
+      "weighted_f1": 0.5799,
+      "kappa": 0.194,
+      "ece": 0.1224
+     },
+     {
+      "seed": 2,
+      "macro_f1": 0.3118,
+      "ci_lo": 0.193,
+      "ci_hi": 0.4229,
+      "fold_sd": null,
+      "accuracy": 0.4793,
+      "weighted_f1": 0.5855,
+      "kappa": 0.1999,
+      "ece": 0.0381
+     }
+    ]
+   },
+   "mlp": {
+    "n": 847,
+    "blocks": 18,
+    "macro_f1": 0.2014,
+    "macro_f1_seed_sd": 0.0516,
+    "ci95": [
+     0.1198,
+     0.3415
+    ],
+    "accuracy": 0.305,
+    "weighted_f1": 0.3674,
+    "kappa": 0.1031,
+    "ece": 0.2364,
+    "fold_sd": null,
+    "classes_scored": [
+     "wheat",
+     "teff",
+     "sorghum",
+     "maize",
+     "other_crop"
+    ],
+    "per_class": {
+     "wheat": {
+      "precision": 0.9863,
+      "recall": 0.2037,
+      "f1": 0.3376,
+      "support": 707
+     },
+     "teff": {
+      "precision": 0.0348,
+      "recall": 0.5,
+      "f1": 0.065,
+      "support": 16
+     },
+     "sorghum": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0
+     },
+     "maize": {
+      "precision": 0.1826,
+      "recall": 0.7273,
+      "f1": 0.292,
+      "support": 110
+     },
+     "other_crop": {
+      "precision": 0.0312,
+      "recall": 0.0714,
+      "f1": 0.0435,
+      "support": 14
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "wheat",
+      "teff",
+      "sorghum",
+      "maize",
+      "other_crop"
+     ],
+     "rows_true_cols_pred": [
+      [
+       144,
+       188,
+       0,
+       352,
+       23
+      ],
+      [
+       1,
+       8,
+       0,
+       1,
+       6
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       26,
+       1,
+       80,
+       2
+      ],
+      [
+       0,
+       8,
+       0,
+       5,
+       1
+      ]
+     ]
+    },
+    "per_seed": [
+     {
+      "seed": 0,
+      "macro_f1": 0.1476,
+      "ci_lo": 0.0871,
+      "ci_hi": 0.3058,
+      "fold_sd": null,
+      "accuracy": 0.2751,
+      "weighted_f1": 0.3217,
+      "kappa": 0.0744,
+      "ece": 0.3334
+     },
+     {
+      "seed": 1,
+      "macro_f1": 0.2059,
+      "ci_lo": 0.1233,
+      "ci_hi": 0.3266,
+      "fold_sd": null,
+      "accuracy": 0.2586,
+      "weighted_f1": 0.308,
+      "kappa": 0.1013,
+      "ece": 0.2661
+     },
+     {
+      "seed": 2,
+      "macro_f1": 0.2506,
+      "ci_lo": 0.149,
+      "ci_hi": 0.392,
+      "fold_sd": null,
+      "accuracy": 0.3813,
+      "weighted_f1": 0.4727,
+      "kappa": 0.1336,
+      "ece": 0.1098
+     }
+    ]
+   }
+  }
+ },
+ "floors": {
+  "spatial": {
+   "majority_class": "wheat",
+   "majority_accuracy": 0.5697,
+   "majority_macro_f1": 0.1452
+  },
+  "spatial_labels": {
+   "majority_class": "wheat",
+   "majority_accuracy": 0.618,
+   "majority_macro_f1": 0.1528
+  },
+  "spatial_west_arsi": {
+   "majority_class": "wheat",
+   "majority_accuracy": 0.9326,
+   "majority_macro_f1": 0.2413
+  },
+  "spatial_west_gojam": {
+   "majority_class": "wheat",
+   "majority_accuracy": 0.8347,
+   "majority_macro_f1": 0.2275
+  },
+  "spatial_workbench": {
+   "majority_class": "wheat",
+   "majority_accuracy": 0.4925,
+   "majority_macro_f1": 0.132
+  },
+  "transfer_west_arsi": {
+   "majority_class": "wheat",
+   "majority_accuracy": 0.9326,
+   "majority_macro_f1": 0.2413
+  },
+  "transfer_west_gojam": {
+   "majority_class": "wheat",
+   "majority_accuracy": 0.8347,
+   "majority_macro_f1": 0.2275
+  }
+ },
+ "settings": {
+  "heads": [
+   "logreg",
+   "mlp"
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "n_trials": 20,
+  "calib_share": 0.15,
+  "n_boot": 1000,
+  "block_km": 10
+ },
+ "environment": {
+  "python": "3.11.15",
+  "machine": "x86_64",
+  "numpy": "2.4.6",
+  "pandas": "3.0.3",
+  "sklearn": "1.9.0",
+  "scipy": "1.17.1"
+ }
+}

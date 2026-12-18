@@ -1,0 +1,16 @@
+# Python 3.11.15. The reported results were produced in a fresh virtual environment built from this file.
+numpy==2.4.6
+pandas==3.0.3
+scikit-learn==1.9.0
+scipy==1.17.1
+joblib==1.5.3
+geopandas==1.1.4
+shapely==2.1.2
+pyproj==3.7.2
+pyogrio==0.12.1
+pyarrow==25.0.0
+PyYAML==6.0.3
+matplotlib==3.11.1
+earthengine-api==1.7.38    # features step only
+zarr==3.1.6                # features step only (OlmoEarth store)
+obstore==0.12.1            # features step only (OlmoEarth store)

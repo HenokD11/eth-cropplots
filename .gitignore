@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets and credentials
+.env
+.env.*
+keys/
+*.pem
+*.key
+*service-account*.json
+*credentials*.json
+
+# Data, features, predictions and model weights (partner data; not redistributed)
+data/
+outputs/
+logs/
+*.parquet
+*.geojson
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.tif
+*.tiff
+*.nc
+*.zarr/
+*.pt
+*.pth
+*.pkl
+*.joblib
+*.npy
+*.npz
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp

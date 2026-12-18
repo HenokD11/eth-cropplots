@@ -1,0 +1,71 @@
+# ETH-CropPlots v2: crop-type classification for the Ethiopian highlands.
+# Every setting the pipeline uses is here. Paths come from environment variables; the defaults are
+# relative folders inside this repository (inputs in data/, outputs in outputs/). No machine path is hard-coded.
+
+version: eth_cropplots_v2
+id_salt: eth_cropplots_v1     # plot_id salt; kept from v1 so workbench plot ids (and their features) are unchanged
+
+paths:
+  # Workbench export (GeoJSON of reviewed plots). Partner data, not redistributed.
+  source: ${ETHCROP_SOURCE:-data/workbench_plots.geojson}
+  # Output root for the benchmark tables, features and predictions (written with owner-only permissions).
+  data: ${ETHCROP_DATA:-outputs/eth_cropplots_v2}
+  # GeoAI AOI polygons (West Gojam, West Arsi).
+  aois: ${ETHCROP_AOIS:-data/aoi}
+  # Harmonised Ethiopian labels of the GeoAI crop-type track (EiA, CropCut, DST, ..., EthCT2020, WorldCereal) and
+  # the AlphaEarth vectors already sampled at their points by that track (no new Earth Engine requests).
+  labels: ${ETHCROP_LABELS:-data/labels/labels_v4.parquet}
+  labels_alphaearth: ${ETHCROP_LABELS_AE:-data/labels/alphaearth}
+  labels_olmoearth: ${ETHCROP_LABELS_OE:-data/labels/olmoearth}
+  # Earth Engine service-account key (features step only).
+  ee_key: ${ETHCROP_EE_KEY:-keys/gee-service-account.json}
+
+aois: [west_gojam, west_arsi]
+
+benchmark:
+  # Approved Ethiopian highlands class list of the GeoAI crop-type track (config/croptype.yaml class_lists).
+  classes: [wheat, teff, sorghum, maize, other_crop]
+  # Field crops not on the list become other_crop.
+  other_crop: [barley, finger_millet, faba_bean, chickpea, rice, noug, pepper, grass_pea, lentil, rapeseed,
+               field_pea, lupin, mung_bean, soybean, tomato, other,
+               # names used by the harmonised labels
+               black_cumin, cabbage, cassava, chili, flax, groundnut, haricot_bean, millet, niger_seed, onion,
+               other_annual_crop, pigeonpea, potato, soy, sweet_potato]
+  # Not a crop or not an annual field crop: kept in the benchmark file, never used for crop-type training.
+  not_crop: [fallow, bare_soil, grass_pasture, forest, river, coffee, sugarcane]
+  min_area_ha: 0.01            # smaller polygons (under one 10 m pixel) are degenerate
+  block_km: 10                 # spatial block edge, equal-area EPSG:6933 (same as the GeoAI splits)
+  n_folds: 5
+  status_rank: [approved, submitted, in_progress]   # which copy of a re-assigned point wins
+  # Harmonised labels added to the workbench plots. eth_fields_2026 is an earlier export of the same workbench,
+  # superseded by `source`. Only labels with no QA flag of the GeoAI track are used.
+  label_sources: [eth_plots, eth_points, open_eth]
+  superseded_source: eth_fields_2026
+  dedup_m: 20                  # a label within 20 m of a workbench plot of the same year is the same field
+
+features:
+  asset: GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL      # AlphaEarth Foundations annual embeddings, 64-d, 10 m
+  years: [2017, 2025]                              # years the collection covers; a plot uses its own year
+  scale_m: 10
+  chunk: 500
+  olmoearth:                                       # OlmoEarth v1.3 annual embeddings (Ai2), 128-d, 10 m, 2017-2025
+    store: s3://olmoearth/olmoearth-v1-3-embeddings/embeddings.zarr
+    endpoint: https://data.source.coop            # public, anonymous reads
+
+model:
+  # Feature sets ("arms") of the GeoAI crop-type track 1: AlphaEarth (64-d), OlmoEarth (128-d), both concatenated.
+  arms:
+    E-AE: [alphaearth]
+    E-2b: [olmoearth]
+    E-both: [olmoearth, alphaearth]
+  heads: [logreg, mlp]
+  primary_arm: E-AE            # pre-registered: the model of the current GeoAI West Gojam / West Arsi maps (v2)
+  primary: logreg
+  seeds: [0, 1, 2]
+  n_trials: 20                 # seeded random search, inner 3-fold grouped CV on blocks
+  calib_share: 0.15            # training blocks held out for temperature scaling
+  jobs: ${ETHCROP_JOBS:-32}
+
+evaluation:
+  n_boot: 1000
+  boot_seed: 0
