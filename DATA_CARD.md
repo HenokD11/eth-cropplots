@@ -122,10 +122,6 @@ Another 8,400 workbench plots from 2026 have no features until the 2026 embeddin
 
 ## Access
 
-- **Data owners.** The workbench survey labels and the EiA, CropCut, DST, AcidSoil and survey labels belong to
-  ICRISAT's Ethiopian partners and field campaigns. They are for training and validation only and are not
-  published.
-- **Open labels.** EthCT2020 is CC BY 4.0. The WorldCereal collections carry their own licences.
 - **Features.** AlphaEarth embeddings are CC BY 4.0 (Google DeepMind). OlmoEarth v1.3 embeddings are under the
   OlmoEarth Artifact License (Ai2): cite Ai2 (Team OlmoEarth et al. 2026, "OlmoEarth v1.3 Embeddings", Allen
   Institute for AI), pass the licence on, and keep its restrictions on anything derived (no military, surveillance,
